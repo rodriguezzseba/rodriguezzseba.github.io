@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 319.09 239.33">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #e9e9e9;
+      }
+    </style>
+  </defs>
+  <g id="studio">
+    <path d="m160.93,116.47h1.79l-2.31,6.39h-1.76l-2.29-6.39h1.88l1.33,4.71,1.36-4.71Z"/>
+  </g>
+  <g id="logo">
+    <polygon id="logo-2" data-name="logo" class="cls-1" points="319.09 0 319.09 79.78 239.33 79.78 239.33 159.54 159.54 159.54 159.54 239.33 0 239.33 0 159.54 79.76 159.54 79.76 79.78 159.54 79.78 159.54 0 319.09 0"/>
+  </g>
+</svg>
