@@ -1,0 +1,203 @@
+/* ==========================================================
+   Podio Studio · estilos.css
+   Orden: variables · base · cabecera · portada · trabajos ·
+   estudio · contacto · pie · visor · adaptación
+   ========================================================== */
+
+:root {
+  /* Color: paleta de la marca. El verde solo va en detalles. */
+  --color-fondo: #0a0a0a;
+  --color-texto: #e9e9e9;
+  --color-acento: #53b153;
+  /* Derivados de la paleta (misma tinta, distinta opacidad) */
+  --color-texto-suave: color-mix(in srgb, var(--color-texto) 62%, transparent);
+  --color-borde: color-mix(in srgb, var(--color-texto) 14%, transparent);
+  --color-superficie: color-mix(in srgb, var(--color-texto) 7%, var(--color-fondo));
+  --color-acento-brillo: color-mix(in srgb, var(--color-acento) 55%, transparent);
+  --color-visor: color-mix(in srgb, var(--color-fondo) 96%, transparent);
+  --color-borde-sobre-claro: color-mix(in srgb, var(--color-fondo) 35%, transparent);
+
+  /* Tipografía: una sola familia, Helvetica */
+  --fuente-principal: "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  /* Escala tipográfica: multiplicador 1.25, base 1rem.
+     Se eligió 1.25 (tercera mayor) porque da saltos claros sin que los
+     títulos le quiten lugar a las piezas, que son lo importante del sitio. */
+  --texto-s: 0.8rem;
+  --texto-base: 1rem;
+  --texto-m: 1.25rem;
+  --texto-l: 1.563rem;
+  /* Títulos fluidos: crecen y se achican entre dos límites con clamp() */
+  --texto-titulo-seccion: clamp(2rem, 5vw, 4rem);
+  --texto-titulo-portada: clamp(4.5rem, 17vw, 17rem);
+
+  /* Espaciado: escala de 0.25rem a 4.5rem + dos valores fluidos */
+  --espacio-1: 0.25rem;
+  --espacio-2: 0.5rem;
+  --espacio-3: 1rem;
+  --espacio-4: 1.5rem;
+  --espacio-5: 2rem;
+  --espacio-6: 3rem;
+  --espacio-7: 4.5rem;
+  --espacio-seccion: clamp(3rem, 8vw, 6rem);
+  --margen-pagina: clamp(1.25rem, 4vw, 3.5rem);
+
+  --curva: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--espacio-7); }
+body {
+  margin: 0;
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--fuente-principal);
+  font-size: var(--texto-base);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+img, video { max-width: 100%; height: auto; display: block; }
+button, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--color-acento); outline-offset: 3px; }
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.seccion { padding: var(--espacio-seccion) var(--margen-pagina); }
+.seccion__titulo { font-size: var(--texto-titulo-seccion); font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
+
+.boton {
+  align-self: flex-start;
+  display: inline-flex; align-items: center;
+  padding: var(--espacio-3) var(--espacio-4);
+  border: 1px solid var(--color-texto); border-radius: 999px;
+  background: transparent; cursor: pointer;
+  transition: background 0.25s, color 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+.boton:hover, .boton:focus-visible {
+  background: var(--color-texto); color: var(--color-fondo);
+  border-color: var(--color-acento); box-shadow: 0 0 1.5rem var(--color-acento-brillo);
+}
+
+/* ---------- Cabecera (Flexbox: marca a un lado, menú al otro) ---------- */
+.cabecera {
+  position: fixed; inset: 0 0 auto 0; z-index: 20;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+  gap: var(--espacio-2) var(--espacio-4);
+  padding: var(--espacio-3) var(--margen-pagina);
+  mix-blend-mode: difference;
+}
+.cabecera__marca { display: flex; align-items: center; font-weight: 700; letter-spacing: -0.02em; }
+/* Alto del logo: ajustalo acá */
+.cabecera__logo { height: 1.7rem; width: auto; }
+.cabecera__marca:not(.sin-logo) .cabecera__texto,
+.cabecera__marca.sin-logo .cabecera__logo { display: none; }
+.menu { display: flex; flex-wrap: wrap; gap: var(--espacio-2) var(--espacio-4); }
+.menu__enlace { color: var(--color-texto-suave); transition: color 0.2s; }
+.menu__enlace:hover, .menu__enlace:focus-visible, .menu__enlace.activo { color: var(--color-texto); }
+
+/* ---------- Portada ---------- */
+.portada {
+  position: relative; overflow: hidden; min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: flex-end; gap: var(--espacio-4);
+  padding: var(--espacio-7) var(--margen-pagina) var(--espacio-6);
+}
+.portada__fondo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.3; filter: grayscale(1); pointer-events: none; }
+.portada__velo { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, var(--color-fondo) 0, transparent 28%, transparent 50%, var(--color-fondo) 100%); }
+.portada__titulo { position: relative; font-size: var(--texto-titulo-portada); font-weight: 700; line-height: 0.82; letter-spacing: -0.07em; }
+.punto { color: var(--color-acento); text-shadow: 0 0 0.35em var(--color-acento-brillo); }
+.portada__texto { position: relative; max-width: 30ch; color: var(--color-texto-suave); font-size: var(--texto-m); }
+.portada .boton { position: relative; }
+
+/* ---------- Trabajos ---------- */
+.trabajos__cabecera { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--espacio-4); margin-bottom: var(--espacio-5); }
+.filtros { display: flex; flex-wrap: wrap; gap: var(--espacio-2) var(--espacio-4); }
+.filtros__boton { padding: 0; border: 0; background: none; color: var(--color-texto-suave); cursor: pointer; transition: color 0.2s, text-shadow 0.2s; }
+.filtros__boton:hover { color: var(--color-texto); }
+.filtros__boton.activo { color: var(--color-acento); text-shadow: 0 0 0.8em var(--color-acento-brillo); }
+
+/* Galería: un bloque por categoría, cada uno con Grid.
+   Se usan 6 columnas y cada pieza ocupa 2: así entran 3 por fila, y la última
+   fila, si queda incompleta, se puede repartir sin dejar huecos. */
+.galeria { display: grid; gap: var(--espacio-1); }
+.grupo { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--espacio-1); }
+.tarjeta { grid-column: span 2; }
+/* Compiten .grupo { display: grid } y la ocultación: gana .grupo.oculto
+   porque tiene dos clases (mayor especificidad), sin importar el orden. */
+.grupo.oculto { display: none; }
+
+/* Última fila incompleta en piezas horizontales: se reparte el ancho.
+   (:of-type cuenta solo los <article>; el <h3> oculto no entra en la cuenta.)
+   - sobra 1 pieza: ocupa toda la fila
+   - sobran 2 piezas: se reparten la fila a mitades */
+.grupo--horizontal .tarjeta:last-of-type:nth-of-type(3n + 1) { grid-column: span 6; }
+.grupo--horizontal .tarjeta:last-of-type:nth-of-type(3n + 2),
+.grupo--horizontal .tarjeta:nth-last-of-type(2):nth-of-type(3n + 1) { grid-column: span 3; }
+/* Grupo de exactamente 4 piezas: 2 × 2 en vez de 3 + 1 */
+.grupo--horizontal .tarjeta:first-of-type:nth-last-of-type(4),
+.grupo--horizontal .tarjeta:first-of-type:nth-last-of-type(4) ~ .tarjeta { grid-column: span 3; }
+
+.grupo--vertical .tarjeta { aspect-ratio: 9 / 16; }
+.grupo--horizontal .tarjeta { aspect-ratio: 16 / 9; }
+
+.tarjeta { position: relative; overflow: hidden; background: var(--color-superficie); }
+.tarjeta__enlace { display: block; position: relative; width: 100%; height: 100%; }
+.tarjeta img, .tarjeta video { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s var(--curva), filter 0.4s; }
+/* Tarjeta con cuerpo flexible en columna: el título queda arriba y la categoría al fondo (margin-top: auto) */
+.tarjeta__info { display: none; position: absolute; inset: 0; flex-direction: column; padding: var(--espacio-3); opacity: 0; transition: opacity 0.3s; }
+.tarjeta__titulo { font-size: var(--texto-m); letter-spacing: -0.02em; }
+.tarjeta__categoria { margin-top: auto; color: var(--color-acento); text-shadow: 0 0 0.8em var(--color-acento-brillo); font-size: var(--texto-s); }
+
+/* ---------- Estudio ---------- */
+.estudio { border-top: 1px solid var(--color-borde); }
+/* flex: 1 1 24rem → crece, se reduce y parte de un tamaño base de 24rem (no es un mínimo) */
+.estudio__cuerpo { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--espacio-5) var(--espacio-6); margin-top: var(--espacio-5); }
+.estudio__texto { flex: 1 1 24rem; max-width: 28ch; font-size: var(--texto-l); letter-spacing: -0.03em; line-height: 1.2; }
+.herramientas { flex: 1 1 16rem; }
+.herramientas__item { display: flex; align-items: center; gap: var(--espacio-3); padding: var(--espacio-3) 0; border-bottom: 1px solid var(--color-borde); font-size: var(--texto-m); letter-spacing: -0.02em; transition: padding 0.3s, color 0.3s; }
+.herramientas__item img { width: auto; height: 1.6rem; opacity: 0; translate: -0.6rem 0; transition: opacity 0.3s, translate 0.3s; }
+.herramientas__item:hover { padding-left: var(--espacio-3); color: var(--color-acento); }
+.herramientas__item:hover img { opacity: 1; translate: 0; }
+
+/* ---------- Contacto (fondo claro de la paleta) ---------- */
+.contacto { background: var(--color-texto); color: var(--color-fondo); }
+.formulario { display: flex; flex-wrap: wrap; gap: var(--espacio-4); max-width: 56rem; margin-top: var(--espacio-5); }
+.formulario__campo { flex: 1 1 16rem; display: flex; flex-direction: column; gap: var(--espacio-1); font-size: var(--texto-s); }
+.formulario__campo--ancho { flex-basis: 100%; }
+.formulario input, .formulario textarea { padding: var(--espacio-2) 0; border: 0; border-bottom: 1px solid var(--color-borde-sobre-claro); border-radius: 0; background: none; font-size: var(--texto-m); resize: vertical; }
+.formulario input:focus, .formulario textarea:focus { outline: 0; border-color: var(--color-fondo); box-shadow: 0 2px 0 var(--color-acento); }
+.contacto .boton { border-color: var(--color-fondo); }
+.contacto .boton:hover, .contacto .boton:focus-visible { background: var(--color-fondo); color: var(--color-texto); }
+.formulario__estado { flex-basis: 100%; min-height: 1.5rem; }
+.formulario__estado.error { font-weight: 700; }
+
+/* ---------- Pie ---------- */
+.pie { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--espacio-3); padding: var(--espacio-4) var(--margen-pagina); color: var(--color-texto-suave); font-size: var(--texto-s); }
+.redes { display: flex; gap: var(--espacio-4); }
+.redes a:hover, .redes a:focus-visible { color: var(--color-acento); }
+
+/* ---------- Visor ampliado ---------- */
+.visor { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: var(--color-visor); }
+.visor[hidden] { display: none; }
+.visor__escenario img, .visor__escenario video { max-width: min(92vw, 87.5rem); max-height: 80vh; }
+.visor__leyenda { position: absolute; bottom: var(--espacio-4); color: var(--color-texto-suave); }
+.visor__cerrar { position: absolute; top: var(--espacio-3); right: var(--margen-pagina); padding: var(--espacio-2); border: 0; background: none; color: var(--color-texto-suave); cursor: pointer; }
+.visor__flecha { position: absolute; top: 50%; translate: 0 -50%; width: 3rem; height: 3rem; border: 1px solid var(--color-borde); border-radius: 50%; background: none; font-size: var(--texto-l); cursor: pointer; transition: border-color 0.2s, box-shadow 0.2s; }
+.visor__flecha:hover, .visor__flecha:focus-visible { border-color: var(--color-acento); box-shadow: 0 0 1.2rem var(--color-acento-brillo); }
+.visor__flecha--atras { left: var(--espacio-2); }
+.visor__flecha--adelante { right: var(--espacio-2); }
+
+/* ---------- Adaptación: base angosta arriba, ajustes de menor a mayor ---------- */
+@media (min-width: 48rem) {
+  /* En ventana ancha las tarjetas son lo bastante grandes para mostrar su título al pasar el mouse */
+  .tarjeta__info { display: flex; }
+  .tarjeta__enlace:hover .tarjeta__info, .tarjeta__enlace:focus-visible .tarjeta__info { opacity: 1; }
+  .tarjeta__enlace:hover img, .tarjeta__enlace:hover video { transform: scale(1.04); filter: brightness(0.55); }
+  .visor__flecha--atras { left: var(--margen-pagina); }
+  .visor__flecha--adelante { right: var(--margen-pagina); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
